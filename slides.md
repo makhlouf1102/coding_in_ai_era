@@ -1,13 +1,3 @@
----
-theme: default
-title: Le développeur évolue.
-info: |
-  Une conférence de 25 minutes sur la façon de retrouver du plaisir à développer avec les agents IA.
-  Trame issue du document fourni par Mak. Présentation réalisée avec Slidev.
-duration: 25min
-drawings:
-  persist: false
----
 
 # Le développeur évolue.
 
@@ -15,10 +5,10 @@ Comment retrouver du plaisir à développer avec les agents IA.
 
 Mak · 25 minutes
 
-<!--
+Notes:
 Ouverture : demander à la salle qui utilise déjà un assistant ou un agent dans son travail. Partir de leurs réponses, puis poser la question centrale : comment garder la main et le plaisir de construire ?
 La présentation suit la trame fournie. Confirmer les éléments biographiques avant la scène.
--->
+
 
 ---
 
@@ -31,9 +21,9 @@ Génie logiciel et développement d’applications
 - Membre du Lan ETS
 - Employé à temps partiel chez Botpress
 
-<!--
+Notes:
 Présentation personnelle courte. Les informations viennent du document fourni : ajuste le statut et les affiliations si elles ont changé.
--->
+
 
 ---
 
@@ -45,9 +35,9 @@ Présentation personnelle courte. Les informations viennent du document fourni :
 
 Objectif : mieux comprendre ces outils et retrouver du plaisir à développer.
 
-<!--
+Notes:
 Nommer les trois tensions sans présumer qu’elles touchent tout le monde dans la salle. Présenter le fil conducteur : mieux comprendre les outils pour retrouver de l’autonomie et du plaisir.
--->
+
 
 ---
 
@@ -59,10 +49,10 @@ Les restaurants existent. La cuisine maison garde sa place.
 - Le développement peut devenir davantage une activité de conception et de création.
 - Apprendre à travailler avec ces outils fait partie du métier.
 
-<!--
+Notes:
 L’analogie ne dit pas que chaque personne doit cuisiner ni que l’IA est toujours utile. Elle montre qu’un outil nouveau ne retire pas la valeur d’une pratique que l’on choisit de garder.
 Transition : comment retrouver du plaisir quand on passe son temps à déléguer, puis à vérifier ?
--->
+
 
 ---
 
@@ -74,9 +64,9 @@ Transition : comment retrouver du plaisir quand on passe son temps à déléguer
 - **MCP** — Protocole pour connecter l’agent à des outils et à des sources de données.
 - **Skill** — Instructions réutilisables qui décrivent un workflow et ses critères de réussite.
 
-<!--
+Notes:
 Garder les définitions courtes. Un LLM génère des tokens en fonction du contexte; un agent ajoute une boucle d’action avec des outils. Le harness désigne ici l’environnement d’exécution et ses règles.
--->
+
 
 ---
 
@@ -92,9 +82,9 @@ Garder les définitions courtes. Un LLM génère des tokens en fonction du conte
 
 Une action peut relancer la boucle jusqu’à ce que l’agent juge l’objectif atteint.
 
-<!--
+Notes:
 Expliquer que le modèle ne « pense » pas comme une personne. Il choisit une prochaine action selon le contexte, appelle éventuellement un outil, puis utilise le résultat pour décider de la suite. La vérification humaine reste nécessaire selon l’enjeu.
--->
+
 
 ---
 
@@ -108,9 +98,9 @@ Une boucle de rétroaction courte détecte les problèmes avant le commit.
 
 Une vérification qui arrive seulement dans la CI coûte plus cher à corriger.
 
-<!--
+Notes:
 Le problème n’est pas la vitesse de génération en soi. C’est le délai avant de découvrir qu’une hypothèse était fausse. La CI reste utile, mais l’équipe peut déplacer des contrôles rapides vers l’ordinateur du développeur.
--->
+
 
 ---
 
@@ -129,9 +119,9 @@ const article: Article = {
 
 Erreur de type : une chaîne est reçue alors qu’un nombre est attendu.
 
-<!--
+Notes:
 Démonstration suggérée : donner à une propriété numérique une chaîne de caractères. Montrer le diagnostic de l’éditeur ou du compilateur avant toute exécution. Les outils cités sont des exemples, à choisir selon la stack du projet.
--->
+
 
 ---
 
@@ -145,9 +135,9 @@ Le schéma décrit la forme des échanges avant que le code client soit écrit.
 
 Dans l’écosystème TypeScript, tRPC partage les types entre client et serveur.
 
-<!--
+Notes:
 Expliquer le bénéfice pratique : la réponse et les paramètres sont documentés et typés. OpenAPI est utile au-delà de TypeScript; tRPC vise des applications TypeScript de bout en bout. Ne pas suggérer qu’un contrat prouve à lui seul que le comportement métier est correct.
--->
+
 
 ---
 
@@ -171,9 +161,9 @@ E711 signale la comparaison à `None`. Ruff aide à repérer et corriger cette r
 
 Outils : Ruff pour Python, Oxlint pour JavaScript et TypeScript.
 
-<!--
+Notes:
 Ruff documente E711 pour les comparaisons à None qui n’utilisent pas is. Préciser que les règles peuvent avoir des exceptions et que le linter ne remplace ni tests ni revue de code.
--->
+
 
 ---
 
@@ -188,9 +178,9 @@ Un commit peut s’arrêter si une règle locale échoue. Lefthook gère les hoo
 
 La CI garde les contrôles partagés et complets.
 
-<!--
+Notes:
 Lefthook peut lancer des commandes au moment du pre-commit. Garder les contrôles locaux courts et pertinents, puis laisser la CI vérifier les règles communes et les scénarios plus complets.
--->
+
 
 ---
 
@@ -214,9 +204,9 @@ Exemple natif :
 
 Nom accessible, clavier et tests plus simples.
 
-<!--
+Notes:
 Démonstration suggérée : comparer un select natif à un menu construit avec des divs cliquables. Vérifier le nom accessible, le focus et la navigation clavier. Si tu présentes un outil UI de Vercel, montrer un cas concret plutôt qu’une capture décorative.
--->
+
 
 ---
 
@@ -233,9 +223,9 @@ Question : « Où se valide une commande ? »
 
 Index, dépendances et documentation du projet complètent la carte.
 
-<!--
+Notes:
 Remplacer le parcours générique par les vrais fichiers du projet si une démonstration est prévue. Le but est de montrer comment une carte de dépendances, l’indexation et la documentation réduisent les recherches inutiles.
--->
+
 
 ---
 
@@ -251,9 +241,9 @@ MCP peut connecter l’agent à :
 
 Accès limité : connecter seulement les ressources nécessaires à la tâche.
 
-<!--
-Le guide officiel Slidev illustre bien le principe : son serveur MCP permet à un agent compatible d’inspecter, modifier, réordonner et parcourir des diapositives. Source : https://sli.dev/guide/work-with-ai
--->
+Notes:
+Un serveur MCP peut exposer des actions aux agents compatibles. Ses accès doivent rester limités aux ressources utiles à la tâche.
+
 
 ---
 
@@ -261,7 +251,7 @@ Le guide officiel Slidev illustre bien le principe : son serveur MCP permet à u
 
 Les règles, les étapes et la définition du travail terminé deviennent réutilisables.
 
-Slidev publie un skill officiel pour ses conventions et fonctionnalités.
+Une skill documente les conventions et le workflow d’un outil ou d’un projet.
 
 ```yaml
 name: corriger-un-lint
@@ -272,11 +262,11 @@ objectif: petit diff vérifiable
 Réussite : lint propre, tests ciblés ok
 ```
 
-Installation : `npx skills add slidevjs/slidev`
+Installation : placer le fichier `SKILL.md` dans le répertoire de skills de l’agent.
 
-<!--
-Le guide Slidev décrit les skills comme des instructions qui aident l’agent à comprendre sa syntaxe et ses bonnes pratiques. La commande d’installation affichée vient de la documentation officielle : https://sli.dev/guide/work-with-ai
--->
+Notes:
+Une skill est un fichier d’instructions réutilisable. Elle peut préciser le contexte, les étapes, les outils et les critères de réussite.
+
 
 ---
 
@@ -293,9 +283,9 @@ Coût total : argent et temps.
 
 Le modèle utile atteint la qualité nécessaire à un coût total acceptable.
 
-<!--
+Notes:
 Le document source mentionne une dépense personnelle de 30 à 40 $ CAD par mois, à confirmer. Vérifier les relevés récents avant de citer ce montant à l’oral. Comparer l’abonnement avec le matériel, l’électricité, la maintenance et le temps consacré.
--->
+
 
 ---
 
@@ -307,9 +297,9 @@ Le document source mentionne une dépense personnelle de 30 à 40 $ CAD par mois
 
 Les bons choix évoluent avec les outils et les usages.
 
-<!--
+Notes:
 Insister sur la durée de vie courte des comparaisons de modèles, de prix et de produits. Les pratiques solides sont celles qui restent utiles malgré les changements : expliciter les attentes, réduire la boucle de rétroaction, vérifier.
--->
+
 
 ---
 
@@ -323,8 +313,8 @@ Le développeur évolue.
 
 Merci. Questions ?
 
-<!--
+Notes:
 Conclusion en trois points : comprendre les outils au lieu de les utiliser à l’aveugle; empêcher certaines erreurs avant le commit; garder du temps pour concevoir et créer.
 Dernière phrase : « Coder reste une pratique créative. Choisissons ce qui mérite notre attention. »
 Répartition prévue : introduction 4 min, concepts 3 min, environnement 9 min, outils et contexte 6 min, coûts et conclusion 3 min.
--->
+

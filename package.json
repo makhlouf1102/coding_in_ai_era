@@ -1,19 +1,26 @@
 {
-  "name": "package.json",
+  "name": "coding-in-ai-era-slides",
   "type": "module",
   "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
-    "build": "slidev build",
-    "dev": "slidev --open",
-    "export": "slidev export"
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@slidev/cli": "^53.1.0",
-    "@slidev/theme-default": "latest",
-    "@slidev/theme-seriph": "latest",
-    "vue": "^3.5.33"
+    "@revealjs/react": "^0.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "reveal.js": "^6.0.2"
   },
   "devDependencies": {
-    "playwright-chromium": "^1.65.1"
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
   }
 }

@@ -6,85 +6,61 @@ body,
   margin: 0;
 }
 
-.reveal .slides section {
+.talk-slide {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
+  align-items: center;
+  gap: 40px;
   text-align: left;
 }
 
-.reveal .slides section h1 {
-  font-size: 1.5em;
-  line-height: 1.12;
+.talk-slide--image-left {
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
 }
 
-.reveal .slides section h2 {
-  font-size: 1.25em;
-  line-height: 1.16;
+.talk-slide--image-left .talk-visual,
+.talk-slide--image-left .talk-image-placeholder {
+  grid-column: 1;
+  grid-row: 1;
 }
 
-.reveal .slides section p,
-.reveal .slides section li {
-  line-height: 1.35;
+.talk-slide--image-left .talk-copy {
+  grid-column: 2;
+  grid-row: 1;
 }
 
-.reveal .slides section li + li {
-  margin-top: 0.28em;
+.talk-slide--image-right .talk-copy {
+  grid-column: 1;
+  grid-row: 1;
 }
 
-.reveal .slides pre {
-  width: 100%;
-  font-size: 0.54em;
-  box-shadow: none;
+.talk-slide--image-right .talk-visual,
+.talk-slide--image-right .talk-image-placeholder {
+  grid-column: 2;
+  grid-row: 1;
 }
 
-.reveal .controls {
-  color: #2457a7;
+.talk-copy {
+  min-width: 0;
 }
 
-@media print {
-  @page {
-    size: 1280px 720px;
-    margin: 0;
-  }
+.talk-visual,
+.talk-image-placeholder {
+  display: block;
+  width: min(100%, 300px);
+  max-height: 360px;
+  justify-self: center;
+}
 
-  html.reveal-print,
-  html.reveal-print body {
-    width: 100% !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
+.talk-image-placeholder {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px dashed currentColor;
+  text-align: center;
+}
 
-  .reveal-viewport,
-  .reveal,
-  .reveal .slides {
-    width: 100% !important;
-    height: auto !important;
-    overflow: visible !important;
-    transform: none !important;
-  }
-
-  .reveal .slides {
-    position: static !important;
-    display: block !important;
-  }
-
-  .reveal .slides section {
-    display: block !important;
-    position: relative !important;
-    visibility: visible !important;
-    width: 100% !important;
-    height: 100vh !important;
-    min-height: 1px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    opacity: 1 !important;
-    transform: none !important;
-    break-after: page;
-    page-break-after: always;
-  }
-
-  .reveal .controls,
-  .reveal .progress,
-  .reveal .slide-number,
-  .reveal .speaker-notes {
-    display: none !important;
-  }
+.talk-subtitle {
+  margin-top: 0.5em !important;
 }

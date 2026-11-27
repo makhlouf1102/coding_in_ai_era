@@ -1,0 +1,169 @@
+{
+  "title": "Agent 101",
+  "slides": [
+    {
+      "id": "cover",
+      "title": "Agent 101",
+      "subtitle": "Travailler avec les agents comme développeur",
+      "bullets": [],
+      "visualAlt": "Illustration minimaliste d’un agent de code.",
+      "visualSide": "right",
+      "notes": "00:00 · ~0:25. Bonjour à tous et à toutes, mon nom est Mac. Présenter le titre Agent 101 et annoncer le fil conducteur : apprendre à travailler avec les LLM comme développeur, en gardant le contrôle sur le résultat."
+    },
+    {
+      "id": "why",
+      "title": "Pourquoi apprendre à travailler avec les agents ?",
+      "bullets": [
+        "Le métier de développeur évolue.",
+        "Les agents peuvent accélérer la recherche et l’exécution.",
+        "Le but est de les utiliser à notre avantage, sans leur céder tout le travail."
+      ],
+      "visualAlt": "Agent de code prêt à collaborer avec un développeur.",
+      "visualSide": "left",
+      "notes": "00:25 · ~1:05. Dire qu’après avoir parlé avec plusieurs personnes, Mac a remarqué que plusieurs ne savent pas encore exploiter les LLM comme développeurs. Le métier évolue. Le but n’est pas de pousser tout le monde au vibecoding, mais de montrer comment utiliser ces outils à son avantage et retrouver le goût de coder."
+    },
+    {
+      "id": "terms",
+      "title": "Les mots à comprendre",
+      "bullets": [
+        "LLM : complète une séquence de texte, token après token.",
+        "Agent : boucle sur une tâche jusqu’à juger le résultat terminé.",
+        "MCP : protocole qui expose des outils et du contexte à l’agent.",
+        "Skill : consignes réutilisables pour un workflow."
+      ],
+      "visualAlt": "Un agent représenté au centre de son environnement de travail.",
+      "visualSide": "right",
+      "notes": "01:30 · ~1:45. Définir les quatre notions. Le LLM complète du texte, token après token. Un agent travaille dans une boucle : il utilise des outils, lit leurs résultats et continue jusqu’à juger la tâche terminée. Le MCP, Model Context Protocol, permet d’exposer des fonctions et du contexte. Un skill conserve une méthode de travail qu’on réutilise."
+    },
+    {
+      "id": "constraints",
+      "title": "Contraindre un agent",
+      "bullets": [
+        "Limiter l’accès à ce qui est nécessaire.",
+        "Utiliser des règles et un environnement contrôlé.",
+        "Relire les changements : notre nom reste sur la PR."
+      ],
+      "visualAlt": "Un agent de code contenu dans un espace délimité.",
+      "visualSide": "left",
+      "notes": "04:25 · ~1:45. Reprendre l’image du bac à sable : un agent peut agir vite, mais il ne faut pas lui permettre de tout faire. Des permissions trop larges créent des risques de sécurité et des bugs. Les règles limitent les erreurs répétitives et réduisent le temps de vérification. Comme dans une équipe, la qualité dépend aussi de son maillon le plus faible; pour nous, ce sont souvent les agents."
+    },
+    {
+      "id": "linter",
+      "title": "Le linter",
+      "bullets": [
+        "Encode les règles de qualité du projet.",
+        "Signale automatiquement les erreurs répétitives.",
+        "L’agent peut lire le résultat et corriger son code."
+      ],
+      "visualAlt": "Un agent examine du code et reçoit un signal de lint.",
+      "visualSide": "right",
+      "notes": "06:10 · ~0:55. Expliquer que le linting transforme certaines règles de l’équipe en vérifications automatiques. Exemple du discours : interdire certains motifs, comme des méthodes publiques. L’agent exécute le linter, reçoit le message d’erreur et peut corriger. Ajouter des règles raisonnables qui lui donnent un feedback rapide."
+    },
+    {
+      "id": "formatting",
+      "title": "Le formatage",
+      "bullets": [
+        "Garde une structure cohérente d’un fichier à l’autre.",
+        "Évite le code tassé sur une seule ligne.",
+        "Rend les changements plus faciles à lire et à relire."
+      ],
+      "visualAlt": "Du code désaligné remis en lignes régulières.",
+      "visualSide": "left",
+      "notes": "07:05 · ~0:50. Le formatage est utile parce que le code produit sera relu. L’agent peut écrire du code compact sur une seule ligne, que le modèle comprend peut-être, mais qui est difficile à comprendre pour l’équipe. Un style uniforme rend la revue plus claire."
+    },
+    {
+      "id": "types",
+      "title": "Les types",
+      "bullets": [
+        "Décrivent la forme des données attendues.",
+        "Ajoutent une couche de validation avant l’exécution.",
+        "Aident l’agent à rester dans les contrats du projet."
+      ],
+      "visualAlt": "Un agent vérifie un objet typé et ses champs.",
+      "visualSide": "right",
+      "notes": "07:50 · ~1:40. Quand les formes de données sont implicites, l’agent peut faire des suppositions. Les types rendent les attentes explicites et détectent des incompatibilités plus tôt. Citer TypeScript, le typage Python et Pyrefly comme exemples du discours; les outils varient selon la pile technique."
+    },
+    {
+      "id": "frontend-client",
+      "title": "Des clients fiables pour le frontend",
+      "bullets": [
+        "Documenter le contrat entre frontend et backend.",
+        "Générer un client typé à partir de cette description.",
+        "En TypeScript, partager directement les types peut aussi être une option."
+      ],
+      "visualAlt": "Un agent relie un contrat d’API à un client frontend.",
+      "visualSide": "left",
+      "notes": "09:35 · ~3:20. Au frontend, construire du JSON sous forme de chaîne peut cacher des erreurs de schéma jusqu’à l’appel backend. OpenAPI documente une API et permet de générer des clients HTTP en JavaScript ou TypeScript. En TypeScript, tRPC permet de partager des procédures et leurs types. Selon le langage ou le framework, des générateurs peuvent produire la description ou le client. Le principe est de savoir plus tôt ce qu’on envoie et reçoit."
+    },
+    {
+      "id": "git-hook",
+      "title": "Le hook Git",
+      "bullets": [
+        "Déclenche des commandes autour d’une action Git.",
+        "Typage, lint et formatage avant le commit.",
+        "L’agent corrige les erreurs; on protège les règles elles-mêmes."
+      ],
+      "visualAlt": "Un hook Git déclenche une série de vérifications.",
+      "visualSide": "right",
+      "notes": "14:35 · ~2:00. Un hook Git exécute localement des commandes avant ou après une action. Lefthook permet de configurer ces commandes dans un fichier. On peut lancer le typecheck, le lint et le formatage au moment du commit. Si un contrôle échoue, l’agent lit la sortie puis corrige. Surveiller les changements aux règles de lint : elles sont les barrières de l’équipe."
+    },
+    {
+      "id": "mcp",
+      "title": "Le MCP donne du contexte",
+      "bullets": [
+        "Relier l’agent aux tickets, aux conversations et à la documentation.",
+        "Partager le contexte pertinent sans tout copier-coller.",
+        "Limiter l’accès aux données utiles, en lecture lorsque possible."
+      ],
+      "visualAlt": "Un agent reçoit du contexte de plusieurs sources de projet.",
+      "visualSide": "left",
+      "notes": "16:35 · ~2:13. Le MCP fournit à l’agent des outils et des sources d’information via son environnement. Selon l’équipe, il peut s’agir de tickets de travail, de conversations ou de documentation interne. Donner accès aux sources pertinentes évite de recopier des échanges et aide à comprendre la codebase. Au repère exact 17:48, reprendre la phrase : « partout, vous lui posez des questions puis il peut les faire pour vous ». L’agent cherche vite; le développeur comprend mieux la tâche et relit avec plus de confiance."
+    },
+    {
+      "id": "skills",
+      "title": "Les skills réutilisent votre méthode",
+      "bullets": [
+        "Comprendre la tâche et cartographier les fichiers utiles.",
+        "Comparer les solutions avant de choisir.",
+        "Implémenter, puis proposer comment tester.",
+        "Garder ces consignes dans un workflow réutilisable."
+      ],
+      "visualAlt": "Un agent suit des étapes de travail répétables.",
+      "visualSide": "right",
+      "notes": "18:48 · ~3:00. Décrire la méthode personnelle : lire la tâche, cartographier la codebase, trouver les fichiers concernés, examiner les solutions possibles, choisir la meilleure, l’implémenter et donner une façon de tester. Mettre cette manière de travailler dans un skill évite de répéter les mêmes instructions. On peut aussi demander à des agents de vérifier le résultat."
+    },
+    {
+      "id": "tools-cost",
+      "title": "Outils conseillés et coût de l’IA",
+      "bullets": [
+        "Orca Build et T3 Code : travailler avec plusieurs agents et modèles.",
+        "Environ 30–40 $ US/mois dans mon cas; estimation personnelle incertaine.",
+        "Un modèle accessible peut suffire avec de bons garde-fous."
+      ],
+      "visualAlt": "Un agent compare plusieurs outils avec un budget limité.",
+      "visualSide": "left",
+      "notes": "21:48 · ~4:30. Présenter Orca Build et T3 Code comme les outils préférés de Mac pour travailler avec plusieurs agents et fournisseurs. Le discours mentionne les environnements de Claude Code, Codex et Antigravity. Le coût est important : l’estimation personnelle se situait autour de 30 à 40 dollars US mensuels et dépend de l’abonnement et du moment. Ce n’est pas un prix actuel ni universel. Les modèles plus accessibles peuvent suffire à la plupart des tâches si les règles et le contexte sont bien configurés. Le raisonnement plus élevé peut être lent; le parallélisme aide à faire plusieurs choses, en gardant le suivi."
+    },
+    {
+      "id": "career",
+      "title": "Le métier de développeur change",
+      "bullets": [
+        "Les agents accélèrent certaines tâches, mais ne prennent pas la responsabilité.",
+        "Il faut comprendre le code que l’on livre.",
+        "Coder à la main entretient les réflexes et la lecture de code."
+      ],
+      "visualAlt": "Un développeur et un agent collaborent, le développeur garde le contrôle.",
+      "visualSide": "right",
+      "notes": "26:18 · ~4:30. Le métier de développeur n’est pas mort; il change. Les codebases sont grandes et les modèles performants ne sont pas également accessibles à tout le monde. Les développeurs restent utiles, mais la performance compte davantage. Le nom du développeur est sur la PR et il doit comprendre et assumer le code. Coder à la main reste amusant et entretient les compétences de lecture et de raisonnement. Cela aide aussi à mieux travailler avec les agents."
+    },
+    {
+      "id": "thanks",
+      "title": "Merci",
+      "subtitle": "Merci de m’avoir écouté · Merci Alex",
+      "bullets": ["Questions ?"],
+      "visualAlt": "Illustration minimaliste d’un agent de code.",
+      "visualSide": "left",
+      "notes": "30:48 · ~0:20 avant les questions. Remercier l’auditoire et Alex de la prise de parole, puis inviter aux questions."
+    }
+  ]
+}

@@ -1,8 +1,9 @@
-import { Deck, Markdown } from "@revealjs/react";
-import slides from "../slides.md?raw";
+import { Deck } from "@revealjs/react";
+import RevealNotes from "reveal.js/plugin/notes";
+import slides from "./slides";
 
 import "reveal.js/reveal.css";
-import "reveal.js/theme/white.css";
+import "reveal.js/theme/black.css";
 
 export function Presentation() {
   return (
@@ -10,15 +11,17 @@ export function Presentation() {
       config={{
         width: 1280,
         height: 720,
-        margin: 0.1,
+        margin: 0.08,
         hash: true,
         controls: true,
         progress: true,
         slideNumber: "c/t",
-        transition: "slide",
+        transition: "none",
+        transitionSpeed: "fast",
       }}
+      plugins={[RevealNotes]}
     >
-      <Markdown options={{ smartypants: true }}>{slides}</Markdown>
+      {slides}
     </Deck>
   );
 }

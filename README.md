@@ -1,29 +1,26 @@
-# Presentation deck
+# Agent 101
 
-A blank React presentation scaffold using the official Reveal.js React wrapper.
+Présentation en français faite avec React et Reveal.js. Les diapositives suivent le fil fourni, une idée par slide, avec des puces simples. Les notes gardent les repères et le fil oral. Les emplacements d’images sont des placeholders en attendant les liens.
 
-## Run locally
+## Démarrer
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-Open <http://localhost:5173> and use the arrow keys to navigate.
+Ouvrir <http://localhost:5173>, naviguer avec les flèches et appuyer sur `S` pour afficher les notes du présentateur.
 
-## Edit the slides
+## Modifier le contenu
 
-Edit [`slides.md`](./slides.md). Separate slides with a line containing `---`. Add presenter notes below a `Notes:` line; press `S` in the presentation to open speaker view.
+Le contenu est dans [`src/slides.json`](src/slides.json). Chaque diapositive a un titre, une liste de puces, des notes et un côté réservé à l’image. Pour ajouter un lien plus tard, renseigner `visual`; `visualSide` choisit le côté et `visualAlt` décrit l’image. Le rendu React est dans [`src/slides.tsx`](src/slides.tsx). Le thème standard de Reveal.js est conservé; le CSS ne fait que placer le texte et le placeholder à gauche ou à droite.
 
-## Build
+## Vérifier et compiler
 
 ```sh
+pnpm exec tsc --noEmit
 pnpm build
 pnpm preview
 ```
 
-The production site is generated in `dist/`.
-
-## Export a PDF
-
-Run `pnpm dev`, open <http://localhost:5173>, then print to PDF in Chrome or Chromium. The print stylesheet lays out one 16:9 slide per page.
+Pour exporter en PDF, ouvrir la présentation dans Chromium avec `?print-pdf`, puis l’imprimer.

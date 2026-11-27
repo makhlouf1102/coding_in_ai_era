@@ -20,6 +20,8 @@ body,
 }
 
 .talk-slide--image-left .talk-visual,
+.talk-slide--image-left .talk-diagram,
+.talk-slide--image-left .talk-logo-group,
 .talk-slide--image-left .talk-image-placeholder {
   grid-column: 1;
   grid-row: 1;
@@ -36,6 +38,8 @@ body,
 }
 
 .talk-slide--image-right .talk-visual,
+.talk-slide--image-right .talk-diagram,
+.talk-slide--image-right .talk-logo-group,
 .talk-slide--image-right .talk-image-placeholder {
   grid-column: 2;
   grid-row: 1;
@@ -51,6 +55,41 @@ body,
   width: min(100%, 300px);
   max-height: 360px;
   justify-self: center;
+}
+
+.talk-logo-group {
+  display: flex;
+  width: min(100%, 460px);
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  justify-self: center;
+}
+
+.talk-logo-group figure {
+  display: grid;
+  min-width: 120px;
+  justify-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.talk-logo-group img {
+  width: min(150px, 100%);
+  height: 140px;
+  object-fit: contain;
+}
+
+.talk-diagram {
+  width: min(100%, 520px);
+  justify-self: center;
+}
+
+.talk-diagram-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
 }
 
 .talk-image-placeholder {

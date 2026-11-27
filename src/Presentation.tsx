@@ -16,7 +16,7 @@ export function Presentation() {
         controls: true,
         progress: true,
         slideNumber: "c/t",
-        transition: "none",
+        transition: "slide",
         transitionSpeed: "fast",
       }}
       plugins={[RevealNotes]}

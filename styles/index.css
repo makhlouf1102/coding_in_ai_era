@@ -1,0 +1,308 @@
+@import "@fontsource/vt323/latin-400.css";
+@import "@fontsource/vt323/latin-ext-400.css";
+@import "@fontsource/press-start-2p/latin-400.css";
+@import "@fontsource/press-start-2p/latin-ext-400.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-ext-400.css";
+
+:root {
+  --win31-white: #ffffff;
+  --win31-black: #000000;
+  --win31-gray: #c0c0c0;
+  --win31-dark-gray: #808080;
+  --win31-light-gray: #dfdfdf;
+  --win31-navy: #000080;
+  --win31-teal: #008080;
+  --win31-yellow: #ffff00;
+  --font-win31-ui: "VT323", "Courier New", monospace;
+  --font-win31-pixel: "Press Start 2P", "VT323", "Courier New", monospace;
+  --font-win31-code: "IBM Plex Mono", "Courier New", monospace;
+}
+
+html,
+body {
+  background: var(--win31-teal);
+}
+
+.slidev-layout {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 66px 82px 92px !important;
+  color: var(--win31-black);
+  background: var(--win31-teal);
+  font-family: var(--font-win31-ui);
+  font-size: 25px;
+  line-height: 1.16;
+}
+
+/* The gray application window sits on the teal desktop. */
+.slidev-layout::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 26px 42px 28px;
+  pointer-events: none;
+  background: var(--win31-gray);
+  border: 2px solid;
+  border-color: var(--win31-white) var(--win31-black) var(--win31-black) var(--win31-white);
+  box-shadow:
+    inset 2px 2px 0 var(--win31-light-gray),
+    inset -2px -2px 0 var(--win31-dark-gray),
+    4px 4px 0 var(--win31-black);
+}
+
+.slidev-layout > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Each slide title doubles as a solid Win31 title bar. */
+.slidev-layout h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 46px;
+  margin: 0 0 18px !important;
+  padding: 6px 8px !important;
+  overflow: hidden;
+  color: var(--win31-white);
+  background: var(--win31-navy);
+  border: 2px solid;
+  border-color: var(--win31-white) var(--win31-black) var(--win31-black) var(--win31-white);
+  box-shadow: inset 1px 1px 0 var(--win31-light-gray);
+  font-family: var(--font-win31-ui);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+
+.slidev-layout h1::before {
+  content: "";
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  background: url("/win31-agent.svg") center / 32px 32px no-repeat;
+  image-rendering: pixelated;
+}
+
+.slidev-layout h1::after {
+  content: "≡";
+  display: grid;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 20px;
+  margin-left: auto;
+  place-items: center;
+  color: var(--win31-black);
+  background: var(--win31-gray);
+  border: 2px solid;
+  border-color: var(--win31-white) var(--win31-black) var(--win31-black) var(--win31-white);
+  box-shadow: inset 1px 1px 0 var(--win31-light-gray);
+  font: 700 12px/1 var(--font-win31-pixel);
+}
+
+.slidev-layout h2 {
+  margin: 18px 0 10px;
+  color: var(--win31-navy);
+  font-family: var(--font-win31-pixel);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.slidev-layout p {
+  margin: 0 0 10px;
+}
+
+.slidev-layout ul,
+.slidev-layout ol {
+  margin: 6px 0 12px;
+  padding-left: 34px;
+}
+
+.slidev-layout li {
+  margin: 0 0 5px;
+  padding-left: 2px;
+}
+
+.slidev-layout li::marker {
+  color: var(--win31-navy);
+  font-weight: 700;
+}
+
+/* Cue cards use a sunken white surface and hard, square bevels. */
+.slidev-layout blockquote {
+  margin: 14px 0 16px;
+  padding: 9px 14px;
+  color: var(--win31-black);
+  background: var(--win31-white);
+  border: 2px solid;
+  border-color: var(--win31-dark-gray) var(--win31-white) var(--win31-white) var(--win31-dark-gray);
+  box-shadow: inset 1px 1px 0 var(--win31-black);
+}
+
+.slidev-layout blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.slidev-layout pre {
+  max-width: 100%;
+  overflow: auto;
+  padding: 9px 12px !important;
+  color: var(--win31-black) !important;
+  background: var(--win31-white) !important;
+  border: 2px solid;
+  border-color: var(--win31-dark-gray) var(--win31-white) var(--win31-white) var(--win31-dark-gray);
+  box-shadow: inset 1px 1px 0 var(--win31-black);
+  font-family: var(--font-win31-code);
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.slidev-layout pre code,
+.slidev-layout pre span {
+  color: var(--win31-black) !important;
+  background: transparent !important;
+  font-family: var(--font-win31-code) !important;
+}
+
+.slidev-layout :not(pre) > code {
+  padding: 1px 4px;
+  color: var(--win31-navy);
+  background: var(--win31-white);
+  border: 1px solid var(--win31-dark-gray);
+  font-family: var(--font-win31-code);
+  font-size: 0.9em;
+}
+
+.slidev-layout img {
+  image-rendering: pixelated;
+}
+
+/* A stepped window wipe makes slide changes feel like opening a Win31 app. */
+.win31-forward-enter-active,
+.win31-forward-leave-active,
+.win31-backward-enter-active,
+.win31-backward-leave-active {
+  transition: clip-path 280ms steps(7, end);
+}
+
+.win31-forward-enter-from {
+  clip-path: inset(0 100% 0 0);
+}
+
+.win31-forward-leave-to {
+  clip-path: inset(0 0 0 100%);
+}
+
+.win31-backward-enter-from {
+  clip-path: inset(0 0 0 100%);
+}
+
+.win31-backward-leave-to {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* The status bar carries the real session metadata on every slide. */
+.slidev-layout::after {
+  content: "MAK  ·  IA / AGENTS  ·  SESSION 25 MIN";
+  position: absolute;
+  z-index: 2;
+  right: 58px;
+  bottom: 40px;
+  left: 58px;
+  min-height: 22px;
+  padding: 3px 8px;
+  color: var(--win31-black);
+  background: var(--win31-gray);
+  border: 1px solid;
+  border-color: var(--win31-dark-gray) var(--win31-white) var(--win31-white) var(--win31-dark-gray);
+  box-shadow: inset 1px 1px 0 var(--win31-black);
+  font-family: var(--font-win31-pixel);
+  font-size: 8px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.slidev-layout.win31-cover {
+  padding-top: 54px !important;
+}
+
+.slidev-layout.win31-cover h1 {
+  font-size: 34px;
+}
+
+.win31-cover-art {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 14px;
+}
+
+.win31-cover-icon {
+  display: block;
+  width: 128px;
+  height: 128px;
+  image-rendering: pixelated;
+}
+
+.slidev-layout.win31-cover > p {
+  text-align: center;
+  font-size: 29px;
+}
+
+.slidev-layout.win31-cover > p:last-of-type {
+  margin-top: 22px;
+  font-size: 23px;
+}
+
+@media (max-width: 900px) {
+  .slidev-layout {
+    padding: 54px 54px 78px !important;
+    font-size: 22px;
+  }
+
+  .slidev-layout::before {
+    inset: 22px 28px;
+  }
+
+  .slidev-layout::after {
+    right: 40px;
+    bottom: 32px;
+    left: 40px;
+    font-size: 13px;
+  }
+
+  .slidev-layout h1 {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .win31-forward-enter-active,
+  .win31-forward-leave-active,
+  .win31-backward-enter-active,
+  .win31-backward-leave-active {
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

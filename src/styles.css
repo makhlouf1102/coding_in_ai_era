@@ -6,6 +6,19 @@ body,
   margin: 0;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .reveal.slide .slides section {
+    transition-duration: 120ms;
+  }
+
+  .reveal.slide .slides > section:not([data-transition]).past,
+  .reveal.slide .slides > section:not([data-transition]).future,
+  .reveal.slide .slides > section > section:not([data-transition]).past,
+  .reveal.slide .slides > section > section:not([data-transition]).future {
+    transform: none;
+  }
+}
+
 .talk-slide {
   display: grid;
   width: 100%;

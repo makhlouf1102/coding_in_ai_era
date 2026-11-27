@@ -38,3 +38,53 @@ body,
 .reveal .controls {
   color: #2457a7;
 }
+
+@media print {
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+
+  html.reveal-print,
+  html.reveal-print body {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .reveal-viewport,
+  .reveal,
+  .reveal .slides {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .reveal .slides {
+    position: static !important;
+    display: block !important;
+  }
+
+  .reveal .slides section {
+    display: block !important;
+    position: relative !important;
+    visibility: visible !important;
+    width: 100% !important;
+    height: 100vh !important;
+    min-height: 1px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .reveal .controls,
+  .reveal .progress,
+  .reveal .slide-number,
+  .reveal .speaker-notes {
+    display: none !important;
+  }
+}

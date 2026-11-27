@@ -1,6 +1,6 @@
-# Le développeur évolue
+# Presentation deck
 
-A 25-minute presentation about finding joy in software development with AI agents. It uses React with the official Reveal.js React wrapper.
+A blank React presentation scaffold using the official Reveal.js React wrapper.
 
 ## Run locally
 
@@ -26,4 +26,4 @@ The production site is generated in `dist/`.
 
 ## Export a PDF
 
-Run `pnpm dev`, open <http://localhost:5173/?print-pdf>, then print to PDF in Chrome or Chromium using landscape orientation, no margins, and background graphics.
+Run `pnpm dev`, open <http://localhost:5173>, then print to PDF in Chrome or Chromium. The print stylesheet lays out one 16:9 slide per page.

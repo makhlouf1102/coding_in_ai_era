@@ -188,7 +188,7 @@
     {
       "id": "thanks",
       "title": "Merci",
-      "subtitle": "Merci de m’avoir écouté · Merci Alex",
+      "subtitle": "Merci de m’avoir écouté",
       "bullets": ["Questions ?"],
       "visual": "/visuals/illustrations/thanks-questions.png",
       "visualAlt": "Un agent seul pose une question dans une bulle pour ouvrir la période de questions.",
